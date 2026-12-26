@@ -11,7 +11,7 @@
 
 KeysDictionary(
     "boss",
-    (2, 18),
+    (2, 19),
     *(
         Key("text", String(), help="text for humans"),
         Key("version", String(), help="version string derived from svn info."),
@@ -185,6 +185,13 @@ KeysDictionary(
         Key("sp1camWarmRetrig", Int()),
         Key("sp1camFillFault", String()),
         Key("sp1camEmptyTrigger", String()),
+        Key(
+            "sp1camLN2Empty",
+            String(),
+            help="Only output if the controller reports an empty dewar.",
+        ),
+        Key("sp1camRedIonPump", Float(strFmt="%.2f")),
+        Key("sp1camBlueIonPump", Float(strFmt="%.2f")),
         # Cam Micro Keywords
         Key(
             "camCheck",
@@ -217,6 +224,18 @@ KeysDictionary(
             Float(),
             help="Unix seconds when error was seen",
         ),
+        Key(
+            "SP1LN2EmptyLatched",
+            Float(),
+            help="Unix seconds when error was seen",
+        ),
+        Key(
+            "SP1FillFaultLatched",
+            Float(),
+            help="Unix seconds when error was seen",
+        ),
+        Key("SP1LN2Empty", String(), help="Dewar that camCheck reports as empty."),
+        Key("SP1FillFault", String(), help="Fill fault reported by camCheck."),
         Key("ln2stat", String()),
         # camStatus
         Key(
@@ -229,6 +248,9 @@ KeysDictionary(
         Key("SP1Cam02", Int()),
         Key("SP1Cam03", Int()),
         Key("SP1SerialSpeed", String()),
+        Key("SP1SerialBin", Int()),
+        Key("SP1SerialDir", String()),
+        Key("SP1ParallelBin", Int()),
         Key("SP1Pixels", Int()),
         Key("SP1BinnedPixels", Int()),
         Key("SP1BlueParallelDir", Enum("FWD", "REV", "UNKNOWN")),
