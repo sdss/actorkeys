@@ -122,6 +122,11 @@ KeysDictionary(
     Key("design_preloaded", Int(), help="Design ID preloaded"),
     Key("preloaded_is_cloned", Bool("F", "T"), help="Is the preloaded design cloned?"),
     Key(
+        "preloaded_is_offset",
+        Bool("F", "T"),
+        help="Can the preloaded design be executed without folding the robots?",
+    ),
+    Key(
         "permanently_disabled",
         Int() * (0,),
         help="List of permanently disabled or offline positioners",
